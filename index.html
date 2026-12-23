@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bio Server Panel — a desktop control panel for submitting and monitoring bioinformatics pipelines. Upload samples, run pipelines in the background, track progress and download results." />
+  <meta name="theme-color" content="#14120f" />
+  <title>Bio Server Panel · Desktop control panel for bioinformatics pipelines</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#221e19" stroke="#453c2e"/>
+          <rect x="9" y="14" width="30" height="20" rx="5" fill="#e9a13b"/>
+          <circle cx="16" cy="24" r="2.6" fill="#14120f"/>
+          <circle cx="32" cy="24" r="2.6" fill="#14120f"/>
+          <path d="M17 39h14" stroke="#e9a13b" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M24 5v5" stroke="#e9a13b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Bio Server Panel</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#start">Setup</a>
+        <a href="#download">Download</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-github" data-repo-link href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.85 1.18 3.11 0 4.45-2.71 5.43-5.29 5.71.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="badges">
+          <span class="badge">v0.1.0</span>
+          <span class="badge badge-soft">Tauri 2</span>
+          <span class="badge badge-soft">Vue 3 + TypeScript</span>
+          <span class="badge badge-soft">Rust Backend</span>
+        </div>
+        <h1>Put your bioinformatics pipelines<br /><span>in one control panel</span></h1>
+        <p class="hero-lead">
+          Log in to your server, upload sequencing samples, submit analysis pipelines to run in the background, and watch live progress, logs and result files in one place. Pipelines are plugins — swap a folder, not the code.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#download">Download portable build</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot green"></i> Rust backend</span>
+          <span><i class="dot"></i> SFTP with live progress</span>
+          <span><i class="dot"></i> 8 themes</span>
+        </div>
+      </div>
+
+      <!-- Application preview (pure HTML/CSS) -->
+      <div class="hero-visual" aria-label="Application preview">
+        <div class="app-window">
+          <div class="app-topbar">
+            <span class="app-dots"><i></i><i></i><i></i></span>
+            <span class="app-title">Bio Server Panel</span>
+            <span class="app-top-right">
+              <span class="app-user"><span class="avatar">A</span> admin · Authorized</span>
+              <span class="app-icon">⚙</span>
+              <span class="app-icon">⛶</span>
+            </span>
+          </div>
+          <div class="app-body">
+            <aside class="app-side">
+              <div class="side-item"><span class="side-sq">↑</span><span>Upload</span></div>
+              <div class="side-item active"><span class="side-sq">∿</span><span>Running</span><b class="app-badge">2</b></div>
+              <div class="side-item"><span class="side-sq">✓</span><span>Completed</span></div>
+              <div class="side-gear">⚙</div>
+            </aside>
+            <div class="app-main">
+              <div class="app-main-head"><strong>Running tasks</strong><span class="app-refresh">Refresh</span></div>
+              <div class="app-task">
+                <div class="app-task-top"><span>Sample_HG001</span><em>Running · PID 28417</em></div>
+                <div class="app-task-meta">Submitted 2026-12-23 09:41</div>
+                <div class="app-bar"><i style="width:72%"></i></div>
+                <div class="app-task-foot"><span>Alignment done · 72%</span><span>Progress · Log · Terminate</span></div>
+              </div>
+              <div class="app-task">
+                <div class="app-task-top"><span>Sample_HG002</span><em>Running · PID 28432</em></div>
+                <div class="app-task-meta">Submitted 2026-12-23 10:08</div>
+                <div class="app-bar"><i style="width:35%"></i></div>
+                <div class="app-task-foot"><span>Preprocessing · 35%</span><span>Progress · Log · Terminate</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-statusbar">
+            <span><i class="dot green"></i> admin@10.0.0.12:22</span>
+            <span>Memory 3.2 / 15.6 GB</span>
+            <span>Swap 0 / 2.0 GB</span>
+            <span>CPU 12.5%</span>
+            <span>Work dir 48.3 GB</span>
+            <span class="app-status-right"><i class="dot green"></i> Running</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">FEATURES</div>
+        <h2>From samples to results, every step visible</h2>
+        <p class="lead">Submit from the desktop, run on the server. Close the app and reopen it — task states are still correct.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="ficon">⇥</div><h3>Licensed login &amp; saved servers</h3><p>Separate license login with quick sign-in; test SSH connections and remember multiple servers with their home directories.</p></article>
+        <article class="feature-card"><div class="ficon">⇧</div><h3>Sample upload &amp; md5 checks</h3><p>The form is generated from plugin declarations: single file, multiple files, directory, text or select, with per-file progress and md5 verification.</p></article>
+        <article class="feature-card"><div class="ficon">⧗</div><h3>Background tasks &amp; concurrency limit</h3><p>Submitting returns a PID immediately; pipelines run on the server and new submissions are rejected once the parallel limit is reached.</p></article>
+        <article class="feature-card"><div class="ficon">◫</div><h3>Live progress &amp; logs</h3><p>Checkpoint files advance the progress bar; inspect arrival times per checkpoint and read server-side logs live.</p></article>
+        <article class="feature-card"><div class="ficon">✓</div><h3>Completion rules &amp; result downloads</h3><p>Exit code plus must=Y result files decide completion or failure; the Completed panel lists declared result files for download.</p></article>
+        <article class="feature-card"><div class="ficon">⚙</div><h3>Visual plugin settings</h3><p>Script, progress checkpoints and task inputs can all be edited in the UI and saved to the plugin's own settings.json.</p></article>
+        <article class="feature-card"><div class="ficon">◐</div><h3>Appearance &amp; preferences</h3><p>8 dark themes, window size and size lock, fullscreen/restore, and a single auto-refresh interval that applies immediately.</p></article>
+        <article class="feature-card"><div class="ficon">▤</div><h3>Server status bar</h3><p>Memory, swap, CPU usage and work-directory disk usage are polled and shown at the bottom of the window.</p></article>
+        <article class="feature-card"><div class="ficon">⌘</div><h3>Strict deletion &amp; cleanup</h3><p>Delete and terminate-and-delete only touch their own task directory; each submission cleans up orphan directories in the current plugin folder.</p></article>
+        <article class="feature-card"><div class="ficon">⛨</div><h3>Path &amp; size guards</h3><p>Work paths stay inside the home directory, hidden files are never shown, path segments are sanitized, and total size is checked before submission.</p></article>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="workflow" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">WORKFLOW</div>
+          <h2>Six steps for a complete analysis</h2>
+          <p class="lead">Every task lives at <code>{work_dir}/{user}/{pipeline}/{date}/{task_name}/</code> on the server.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">01</span><div><h3>License login</h3><p>Sign in with a licensed user name and password.</p></div></li>
+          <li><span class="step-no">02</span><div><h3>Connect to a server</h3><p>Enter IP, port, user and password; test the connection to get the home directory.</p></div></li>
+          <li><span class="step-no">03</span><div><h3>Choose a work path</h3><p>Browse inside the server home directory and remember the choice per user@server.</p></div></li>
+          <li><span class="step-no">04</span><div><h3>Upload samples</h3><p>Pick a plugin, name the task, fill the generated form, upload and verify md5.</p></div></li>
+          <li><span class="step-no">05</span><div><h3>Start the analysis</h3><p>The script runs in the background; the Running panel shows live progress and log links.</p></div></li>
+          <li><span class="step-no">06</span><div><h3>Get the results</h3><p>Finished tasks move to Completed; download declared result files or delete the project.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Setup -->
+    <section id="start" class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">GET STARTED</div>
+        <h2>Before you start</h2>
+        <p class="lead">A single Windows exe runs without installing dependency libraries; have your license account and server details ready.</p>
+      </div>
+      <div class="two-col">
+        <div class="code-card">
+          <div class="code-head"><span>Prerequisites</span></div>
+          <ul class="prep-list">
+            <li>Windows 10 / 11, 64-bit</li>
+            <li>WebView2 runtime (built into most systems; install the bundled setup if missing)</li>
+            <li>License account: test account <code>admin / 123456</code></li>
+            <li>Server SSH details: IP, port, user name, password</li>
+            <li>A work path on the server (browseable inside the app)</li>
+          </ul>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>Three steps</span></div>
+          <ol class="prep-list numbered">
+            <li>Download <code>bio-server-panel.exe</code> from Releases into any local folder.</li>
+            <li>Launch it, sign in with the license account; install the WebView2 runtime if prompted.</li>
+            <li>Connect to the server → choose a work path → pick a pipeline → upload samples and start the analysis.</li>
+          </ol>
+          <p class="code-note">The plugin directory can be pointed at any folder containing plugin subfolders under Settings → Plugins.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Runtime notes</strong>
+        <span>The app talks to the server over SSH / SFTP. You can close the client at any time: long-running pipelines continue on the server and their state is still correct when you reopen the app.</span>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">DOWNLOAD</div>
+          <h2>Windows portable build</h2>
+          <p class="lead">One exe is enough to run. Distributed via GitHub Releases; this repository hosts only the site and release assets, no source code.</p>
+        </div>
+        <div class="repo-tip" id="repo-tip">Set the repository URL in <code>docs/assets/site.js</code> to enable the direct download, Releases and GitHub links.</div>
+        <div class="download-grid">
+          <div class="download-main">
+            <h3>Release assets</h3>
+            <ul class="file-list">
+              <li><span class="file-name">bio-server-panel.exe</span><span class="file-desc">Main program, required</span></li>
+              <li><span class="file-name">MicrosoftEdgeWebview2Setup.exe</span><span class="file-desc">Optional, WebView2 runtime installer</span></li>
+              <li><span class="file-name">plugins-example.zip</span><span class="file-desc">Optional, sample plugin (NGS WES Calling)</span></li>
+            </ul>
+            <div class="download-actions">
+              <a class="btn btn-primary" data-repo-link="exe" href="#" target="_blank" rel="noopener">Download bio-server-panel.exe <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" data-repo-link="releases" href="#" target="_blank" rel="noopener">View Releases <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="small-note">The button always points to <code>bio-server-panel.exe</code> in the latest Release. After unpacking the sample plugin, point the plugin directory at it under Settings → Plugins.</p>
+          </div>
+          <div class="download-side">
+            <h3>Quick start</h3>
+            <ol class="mini-steps">
+              <li>Download <code>bio-server-panel.exe</code> to any local folder (avoid spaces in the path).</li>
+              <li>If WebView2 is missing, install the bundled <code>MicrosoftEdgeWebview2Setup.exe</code> or get the runtime from Microsoft.</li>
+              <li>Launch the app, sign in with the test account <code>admin / 123456</code>, then connect to your server.</li>
+            </ol>
+            <div class="callout small">
+              <strong>About installers</strong>
+              <span>The portable build is a single file with no external dependencies. An NSIS installer can be published separately as a Release asset.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plugins -->
+    <section id="plugins" class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">PLUGINS</div>
+        <h2>One folder, one analysis pipeline</h2>
+        <p class="lead">A plugin is <code>plugin.json</code> + <code>settings.json</code> + <code>scripts/main.sh</code>. The app scans every subfolder in the plugin directory.</p>
+      </div>
+
+      <div class="two-col plugin-cols">
+        <div class="code-card">
+          <div class="code-head"><span>Layout</span></div>
+          <pre><code>plugins/
+└── my_plugin/           # folder name = plugin id
+    ├── plugin.json        # name, description, icon, main script
+    ├── settings.json      # inputs, checkpoints, completion
+    └── scripts/
+        └── main.sh        # pipeline script</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>settings.json (excerpt)</span><button class="copy-btn" data-copy="code-settings">Copy</button></div>
+          <pre id="code-settings"><code>{
+  "show_settings": true,
+  "inputs": [
+    { "id": "read1", "label": "Read 1", "kind": "file",
+      "required": true, "extensions": ["fastq.gz"], "md5": true },
+    { "id": "genome", "label": "Reference", "kind": "select",
+      "options": ["hg38", "hg19"], "default_value": "hg38" }
+  ],
+  "checkpoints": [
+    { "file": "gatk/*_sorted.bam", "progress": 70, "hint": "Aligned" }
+  ],
+  "completion": {
+    "files": [
+      { "file": "*_variants.vcf.gz", "must": "Y", "hint": "Variants" },
+      { "file": "*_report.html", "must": "N", "hint": "Report" }
+    ]
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Input kinds <span class="tag">kind</span></h3>
+          <table>
+            <thead><tr><th>Kind</th><th>Behavior</th></tr></thead>
+            <tbody>
+              <tr><td><code>file</code></td><td>Single file, optional md5 check</td></tr>
+              <tr><td><code>files</code></td><td>Multiple files at once</td></tr>
+              <tr><td><code>dir</code></td><td>Upload a whole directory recursively</td></tr>
+              <tr><td><code>text</code></td><td>Text or numeric parameter</td></tr>
+              <tr><td><code>select</code></td><td>Dropdown options</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-note">Non-file parameters are written to <code>inputs.json</code> in the task directory. File inputs support picking, typing paths and drag &amp; drop.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Progress checks <span class="tag">checkpoints</span></h3>
+          <p>Checked in order; patterns support wildcards and nested paths (e.g. <code>gatk/*/*gatk.xlsx</code>). A match advances progress to the given percentage and shows the hint.</p>
+          <h3 class="sub">Completion <span class="tag">completion</span></h3>
+          <p><code>must=Y</code> files must exist for completion; <code>must=N</code> files only appear in the result file list for viewing and download.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Pipeline script <span class="tag">main.sh</span></h3>
+          <p>Runs in the background on the server with the task directory as working directory. Lines starting with <code>#</code> are comments; <code>rscp local_source server_target</code> is executed by the desktop app before submission to copy files from the plugin folder.</p>
+          <pre class="inline-code"><code># copy the plugin scripts folder into the task directory
+rscp scripts /
+# run the pipeline
+bash pipline.sh</code></pre>
+          <p class="doc-note">Exit code 0 plus all <code>must=Y</code> files → Completed; otherwise Failed.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Edit config in the UI</h3>
+          <p>Click the gear in the pipeline sidebar to open Flow Settings: script, progress checks and task inputs can all be edited and saved to the plugin's <code>settings.json</code>.</p>
+          <p class="doc-note">Saving the script also writes back <code>scripts/main.sh</code>; submissions use the script content from settings, so changes take effect immediately.</p>
+          <p>The <code>icon</code> field in <code>plugin.json</code> points to an icon inside the plugin folder; <code>show_settings: false</code> hides the settings button.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section id="stack" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">TECH STACK</div>
+          <h2>Rust backend, Vue 3 interface</h2>
+          <p class="lead">Tauri 2 provides the desktop shell; SSH / SFTP handles transfers and all remote operations are orchestrated in Rust.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card"><span class="stack-label">FRONTEND</span><h3>Vue 3 + Vite + TypeScript</h3><p>Component-based UI, shared types, CSS-variable themes.</p></div>
+          <div class="stack-card"><span class="stack-label">SHELL</span><h3>Tauri 2</h3><p>Native window, system dialogs, events and command bridge, WebView2 rendering.</p></div>
+          <div class="stack-card"><span class="stack-label">BACKEND</span><h3>Rust</h3><p>SSH connections, SFTP transfers, remote command orchestration, task state and progress detection.</p></div>
+        </div>
+        <div class="tree-card">
+          <div class="code-head"><span>Runtime &amp; server directory layout</span></div>
+          <pre><code>Local client  bio-server-panel.exe
+     │  SSH / SFTP: upload samples, copy scripts, run commands, read logs and progress
+     ▼
+Server  {work_dir}/{user}/{pipeline}/{date}/{task_name}/
+     ├── input files / pipeline scripts / logs/
+     ├── .tasks/          task state records (independent of the client)
+     └── result files     declared by plugin completion.files</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section wrap">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open><summary>Does the pipeline keep running if I close the app?</summary><p>Yes. Tasks run in the background on the server and their state comes from status markers written by the script, not from a client PID. Reopen the app and the states are still correct — long pipelines lasting many hours are supported.</p></details>
+        <details><summary>How is a task marked completed or failed?</summary><p>Exit code 0 plus all <code>must=Y</code> result files → Completed; otherwise Failed, with the exit code shown. Result file patterns support wildcards and nested paths.</p></details>
+        <details><summary>Do I need to change code to switch pipelines?</summary><p>No. Drop a new plugin folder into the plugin directory (changeable under Settings → Plugins) and it is scanned automatically. Input forms, checkpoints, result files and script content can all be edited in the UI and saved to settings.json.</p></details>
+        <details><summary>The interface flickers or old Windows dialogs appear — what now?</summary><p>All native system dialogs have been replaced with in-app dark dialogs and polling is unified. Increase the interval or set it to 0 under Settings → Application → Auto refresh; the Refresh button still works manually.</p></details>
+        <details><summary>Can deleting a project remove other tasks?</summary><p>No. Both Delete project and Terminate and delete files validate that the task directory is a full four-level path under the work root and that its last segment matches the task name. Each submission also cleans orphan directories inside the current plugin folder.</p></details>
+        <details><summary>Why is there no source code in this repository?</summary><p>This is a release repository: it hosts only the GitHub Pages site, plus the Windows portable exe and optional assets in Releases. The Plugins section above still documents the configuration format you need to write your own plugins.</p></details>
+        <details><summary>Windows says WebView2 is missing — what should I do?</summary><p>Download <code>MicrosoftEdgeWebview2Setup.exe</code> from Releases, or get the evergreen WebView2 Runtime installer from Microsoft, then launch the app again.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Bio Server Panel <span class="ver">v0.1.0</span></div>
+        <p>Tauri 2 · Vue 3 · Rust — a desktop panel for submitting and monitoring bioinformatics pipelines</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a data-repo-link href="#" target="_blank" rel="noopener">GitHub</a>
+        <a data-repo-link="releases" href="#" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">Documentation site · Hosted on GitHub Pages · Kept in sync with the app</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
